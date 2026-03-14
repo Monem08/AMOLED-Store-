@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <title>AMOLED Store - Premium Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <!-- App Bar -->
+    <div class="app-bar">
+        <div class="app-logo">⚡ AMOLED</div>
+        <div class="app-actions">
+            <div class="icon-btn" id="cartBtn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="badge" id="cartBadge">0</span>
+            </div>
+            <div class="currency-toggle">
+                <button class="currency-btn active" data-curr="BDT">৳</button>
+                <button class="currency-btn" data-curr="USD">$</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Countdown Banner -->
+    <div class="countdown-banner" id="countdownBanner"></div>
+
+    <!-- Home Page -->
+    <div class="page active" id="homePage">
+        <!-- Hero -->
+        <div class="hero">
+            <h1 class="hero-title" id="heroTitle">Welcome to AMOLED Store</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 25px;" id="heroSubtitle">Premium Products</p>
+            <button class="cta-btn" id="ctaBtn">
+                <span id="ctaText">Shop Now</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Gallery -->
+        <div class="product-gallery" id="gallery"></div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+            <div class="product-badges" id="badges"></div>
+            <h2 class="product-name" id="productName">Loading...</h2>
+            <p class="product-tagline" id="productTagline"></p>
+
+            <div class="rating">
+                <div class="stars" id="stars"></div>
+                <span class="rating-text" id="ratingText"></span>
+            </div>
+
+            <!-- Stock -->
+            <div class="stock-indicator" id="stockIndicator" style="display: none;">
+                <div class="stock-bar">
+                    <div class="stock-fill" id="stockFill"></div>
+                </div>
+                <div class="stock-text">
+                    <span>🔥 Only <span id="stockCount">5</span> left!</span>
+                    <span id="stockSold">248 sold</span>
+                </div>
+            </div>
+
+            <div class="price-section">
+                <span class="current-price" id="currentPrice">৳0</span>
+                <span class="old-price" id="oldPrice" style="display: none;"></span>
+                <span class="discount-badge" id="discountBadge" style="display: none;"></span>
+            </div>
+
+            <div class="product-actions">
+                <button class="btn btn-primary" id="addToCartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    Add to Cart
+                </button>
+                <button class="btn btn-secondary" id="wishlistBtn" title="Wishlist">
+                    <i class="far fa-heart"></i>
+                </button>
+                <button class="btn btn-secondary" id="shareBtn" title="Share">
+                    <i class="fas fa-share-alt"></i>
+                </button>
+                <button class="btn btn-secondary" id="detailsBtn" title="Details">
+                    <i class="fas fa-info-circle"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Highlights -->
+        <div class="highlights" id="highlights"></div>
+
+        <!-- Trust Badges -->
+        <div class="trust-badges" id="trustBadges"></div>
+
+        <!-- Testimonials -->
+        <div class="section">
+            <h2 class="section-title">Customer Reviews</h2>
+            <div class="testimonials" id="testimonials"></div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="section">
+            <h2 class="section-title">FAQs</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How long does delivery take?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        We deliver nationwide within 3-5 business days. Dhaka city delivery is 1-2 days.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What payment methods do you accept?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Cash on Delivery (COD) and manual payment via bKash, Nagad, or bank transfer.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I return or exchange products?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Yes! 7 days easy return and exchange. Products must be unused in original packaging.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Is this product authentic?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        100% authentic with official warranty and documentation.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="newsletter">
+            <h3>Stay Updated!</h3>
+            <p id="newsletterText">Subscribe for exclusive offers</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div style="background: var(--bg-card); border-top: 1px solid var(--border); padding: 30px 20px; text-align: center;">
+            <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 15px; flex-wrap: wrap; font-size: 14px;">
+                <a href="#" style="color: var(--text-secondary); text-decoration: none;">Privacy</a>
+                <a href="#" style="color: var(--text-secondary); text-decoration: none;">Terms</a>
+                <a href="#" style="color: var(--text-secondary); text-decoration: none;">Refund</a>
+                <a href="#" style="color: var(--text-secondary); text-decoration: none;">Contact</a>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 13px;">© 2026 AMOLED Store. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div class="page" id="cartPage">
+        <div id="cartContent"></div>
+    </div>
+
+    <!-- Categories Page -->
+    <div class="page" id="categoriesPage">
+        <div class="section">
+            <h2 class="section-title">Categories</h2>
+            <p style="color: var(--text-secondary); text-align: center; padding: 40px;">
+                <i class="fas fa-layer-group" style="font-size: 64px; display: block; margin-bottom: 20px; color: var(--primary);"></i>
+                Browse our collections
+            </p>
+        </div>
+    </div>
+
+    <!-- Auth Page -->
+    <div class="page" id="authPage">
+        <div class="container" style="padding: 40px 20px;">
+            <div class="card" style="background: var(--bg-card); padding: 20px; border-radius: 16px; border: 1px solid var(--border);">
+                <h2 id="authTitle" style="margin-bottom: 20px;">Login</h2>
+                <div class="form-group">
+                    <input type="email" id="authEmail" placeholder="Email">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="authPassword" placeholder="Password">
+                </div>
+                <button class="btn btn-primary" id="authBtn" style="width: 100%;">Login</button>
+                <button class="btn btn-secondary" id="googleAuthBtn" style="width: 100%; margin-top: 10px;">Login with Google</button>
+                <p style="text-align: center; margin-top: 15px; cursor: pointer;" id="toggleAuth">Need an account? Signup</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div class="page" id="dashboardPage">
+        <div class="section">
+            <h2 class="section-title">Dashboard</h2>
+            <div style="background: var(--bg-card); padding: 20px; border-radius: 16px; border: 1px solid var(--border);">
+                <p><strong>Email:</strong> <span id="userEmail"></span></p>
+                <button class="btn btn-secondary" id="logoutBtn" style="margin-top: 15px;">Logout</button>
+            </div>
+            <h3 class="section-title" style="margin-top: 20px;">Order History</h3>
+            <div id="orderHistory"></div>
+        </div>
+    </div>
+
+    <!-- Account Page -->
+    <div class="page" id="accountPage">
+        <div style="background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 30px 20px; text-align: center;">
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; color: #000; margin: 0 auto 15px;">G</div>
+            <div style="font-size: 22px; font-weight: 700; margin-bottom: 5px;" id="profileName">Guest User</div>
+            <div style="color: var(--text-secondary); font-size: 14px;" id="profileEmail">guest@amoled.store</div>
+        </div>
+        <div style="padding: 20px;">
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 10px; cursor: pointer;" onclick="showPage('dashboard')">
+                <i class="fas fa-box" style="margin-right: 10px; color: var(--primary);"></i>
+                My Orders
+            </div>
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 10px; cursor: pointer;">
+                <i class="fas fa-heart" style="margin-right: 10px; color: var(--primary);"></i>
+                Wishlist
+            </div>
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; cursor: pointer;">
+                <i class="fas fa-headset" style="margin-right: 10px; color: var(--primary);"></i>
+                Support
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item active" data-page="home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" data-page="categories">
+            <i class="fas fa-th-large"></i>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" data-page="cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </div>
+        <div class="nav-item" data-page="account">
+            <i class="fas fa-user"></i>
+            <span>Account</span>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float -->
+    <a href="#" id="whatsappBtn" class="whatsapp-float" style="display: none;">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Social Proof -->
+    <div class="social-proof" id="socialProof">
+        <div class="social-proof-avatar"></div>
+        <div>
+            <div style="font-size: 13px;"><strong>Sarah Khan</strong> from Dhaka just purchased</div>
+            <div style="color: var(--text-secondary); font-size: 11px;">2 minutes ago</div>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Product Details</h3>
+                <div class="close-modal" onclick="closeDetails()">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="modal-body" id="detailsContent"></div>
+        </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div id="zoomModal" class="modal" style="background: rgba(0,0,0,0.98);" onclick="closeZoom()">
+        <div class="close-modal" style="position: absolute; top: 20px; right: 20px;">
+            <i class="fas fa-times"></i>
+        </div>
+        <img src="" id="zoomImg" style="max-width: 100%; max-height: 80vh; border-radius: 12px;">
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <div class="close-modal" onclick="closeCheckout()">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address *</label>
+                        <textarea name="address" required rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Note (Optional)</label>
+                        <textarea name="note" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method *</label>
+                        <div class="payment-methods">
+                            <div class="payment-method selected" data-method="cod">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <div>Cash on Delivery</div>
+                            </div>
+                            <div class="payment-method" data-method="manual">
+                                <i class="fas fa-university"></i>
+                                <div>Manual Payment</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                        <i class="fas fa-check-circle"></i>
+                        Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="success-page">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Order Placed Successfully!</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 30px;">Thank you! We'll contact you soon.</p>
+                    <div class="order-id">
+                        <p style="color: var(--text-secondary); margin-bottom: 10px;">Order ID:</p>
+                        <strong id="orderIdDisplay"></strong>
+                    </div>
+                    <button class="btn btn-primary" onclick="closeSuccess()">
+                        <i class="fas fa-home"></i>
+                        Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMsg"></span>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
